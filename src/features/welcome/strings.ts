@@ -9,9 +9,10 @@ export const strings = {
   browse: { ar: 'تصفّح دون دخول', en: 'Browse without signing in' },
   verify: { ar: 'تحقّق من وثيقة', en: 'Verify a document' },
   close: { ar: 'العودة إلى التطبيق', en: 'Back to the app' },
+  // The screen carries the company's logo, so it says outright that this is not the company's service.
   finePrint: {
-    ar: 'نسخة تجريبية للعرض. جميع البيانات توضيحية، ولا يغادر جهازك شيء مما تُدخله.',
-    en: 'A prototype for demonstration. All data is illustrative, and nothing you enter leaves your device.',
+    ar: 'نسخة تجريبية للعرض، وليست الخدمة الرسمية لشركة مناطق. جميع البيانات توضيحية، ولا يغادر جهازك شيء مما تُدخله.',
+    en: 'A prototype for demonstration, not Manateq’s official service. All data is illustrative, and nothing you enter leaves your device.',
   },
 
   sheetTitle: { ar: 'دخول تجريبي', en: 'Demo sign-in' },

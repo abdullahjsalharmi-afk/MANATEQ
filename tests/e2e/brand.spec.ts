@@ -51,6 +51,8 @@ test.describe('with the company’s artwork in the data pack', () => {
       expect((await image.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(72);
       await expect(page.getByText(lang === 'ar' ? 'نسخة تجريبية' : 'Prototype', { exact: true }).first()).toBeVisible();
       await expect(page.getByText(lang === 'ar' ? 'مناطق ون' : 'Manateq One', { exact: true }).first()).toBeVisible();
+      // The same screen says outright that this is not the company's own service.
+      await expect(page.getByText(lang === 'ar' ? /وليست الخدمة الرسمية لشركة مناطق/ : /not Manateq’s official service/)).toHaveCount(1);
       expect(await sideways(page)).toBeLessThanOrEqual(1);
       expect(errors).toEqual([]);
     });
