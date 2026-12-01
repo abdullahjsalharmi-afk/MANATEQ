@@ -15,3 +15,6 @@ preview/
 # The design book is built from the running app (node scripts/build-design-book.mjs). It shows the app's
 # content, so it stays out of the repository with the build.
 docs/design/
+
+# A marker the handoff plugin writes in each session: local state, not project content.
+.handoff/.injected
