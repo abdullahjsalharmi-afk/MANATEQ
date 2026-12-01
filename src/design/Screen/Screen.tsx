@@ -34,6 +34,8 @@ export interface ScreenProps {
   navLabel?: string;
   /** The inline end of the bar: icon buttons, 14 px quiet links and, when the screen has one, its small primary pill. */
   actions?: ReactNode;
+  /** The company's emblem at the inline start of the bar, on the app's front door (Home). On wide tabbed screens the global bar carries it instead. */
+  brand?: ReactNode;
   /** The sticky action bar at the bottom: the screen's one pill (make it `block`). */
   footer?: ReactNode;
   /** One line of running context at the inline start of the action bar: the amount, the step, the selection. */
@@ -66,6 +68,7 @@ export function Screen({
   subtitle,
   hideTitle = false,
   barTitle,
+  brand,
   nav = 'none',
   backTo = '/',
   onNav,
@@ -91,8 +94,8 @@ export function Screen({
 
   // The window title names the screen, then the product, in the reading language (WCAG 2.4.2).
   // Home and the welcome are the product itself; a title that already names it («About Manateq One») stands alone.
-  const brand = ts('brand');
-  const documentTitle = path === '/' || path === '/welcome' ? brand : title.includes(brand) ? title : `${title} · ${brand}`;
+  const product = ts('brand');
+  const documentTitle = path === '/' || path === '/welcome' ? product : title.includes(product) ? title : `${title} · ${product}`;
   useEffect(() => {
     document.title = documentTitle;
   }, [documentTitle]);
@@ -166,6 +169,7 @@ export function Screen({
         navLabel={navLabel}
         onNav={onNav ?? (() => back(backTo))}
         actions={actions}
+        brand={brand}
         header={header}
         line={scrolled || (collapsed && !hideTitle)}
         width={width}
@@ -202,6 +206,8 @@ export interface ScreenBarProps {
   navLabel?: string;
   onNav?: () => void;
   actions?: ReactNode;
+  /** The company's emblem, before the page name. */
+  brand?: ReactNode;
   header?: ReactNode;
   /** Draw the hairline under the bar. */
   line?: boolean;
@@ -215,12 +221,13 @@ export interface ScreenBarProps {
  * The frosted bar of a screen, 52 px: the back chevron or close circle and the page name at the inline
  * start; the prototype capsule and the screen's actions at the inline end. `Screen` renders it.
  */
-export function ScreenBar({ title, showTitle = true, nav = 'none', navLabel, onNav, actions, header, line = false, width = 'content', inline = false, ref }: ScreenBarProps) {
+export function ScreenBar({ title, showTitle = true, nav = 'none', navLabel, onNav, actions, brand, header, line = false, width = 'content', inline = false, ref }: ScreenBarProps) {
   const t = useT(designStrings);
   return (
     <header ref={ref} className={cx(styles.bar, 'mq-frost', line && !header && styles.barLine, !line && styles.barBare, inline && styles.barInline)}>
       <div className={cx(styles.column, WIDTH[width], styles.barInner)}>
         <div className={styles.barStart}>
+          {brand ? <span className={styles.barBrand}>{brand}</span> : null}
           {nav === 'back' ? <IconButton icon={ChevronLeft} flip label={navLabel ?? t('back')} onClick={onNav} /> : null}
           {nav === 'close' ? <IconButton icon={X} variant="soft" size="sm" label={navLabel ?? t('close')} onClick={onNav} /> : null}
           <div className={cx(styles.barTitle, showTitle && styles.barTitleOn)} aria-hidden="true">

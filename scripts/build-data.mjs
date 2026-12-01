@@ -8,6 +8,7 @@
 //   data/source/qatar-outline.json    outline of Qatar (Natural Earth, public domain)
 //   data/source/knowledge/*.json      principles, journeys, today-vs-after (optional)
 //   data/source/activities.json       illustrative activity list for the eligibility check (optional)
+//   data/source/brand/logo.svg|png    the company's logo, and brand/symbol.svg|png its emblem alone (optional)
 //
 // Usage: node scripts/build-data.mjs   (run from the repository root; exits non-zero on any integrity error)
 
@@ -28,6 +29,58 @@ const write = (name, value) => {
 
 const errors = [];
 const warn = [];
+
+/**
+ * The company's logo, when the data pack carries it: the whole logo and its emblem alone, as the files are, each
+ * with its natural size. The app never redraws or recolours them; it shows them as images. Without the files the
+ * values are null and the app falls back to its own prototype mark.
+ */
+function brandArt(name) {
+  for (const ext of ['svg', 'png']) {
+    const file = path.join(SRC, 'brand', `${name}.${ext}`);
+    if (!fs.existsSync(file)) continue;
+    const bytes = fs.readFileSync(file);
+    if (ext === 'png') {
+      if (bytes.length < 24 || bytes.toString('latin1', 1, 4) !== 'PNG') {
+        warn.push(`brand/${name}.png is not a PNG image: left out`);
+        return null;
+      }
+      return { src: `data:image/png;base64,${bytes.toString('base64')}`, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+    }
+    const text = bytes.toString('utf8');
+    const box = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/.exec(text);
+    if (!box || /<script|\son\w+=|<foreignObject/i.test(text)) {
+      warn.push(`brand/${name}.svg has no viewBox, or carries script: left out`);
+      return null;
+    }
+    return { src: `data:image/svg+xml;base64,${bytes.toString('base64')}`, width: Number(box[1]), height: Number(box[2]), svg: text };
+  }
+  return null;
+}
+
+/** The browser icon: the emblem on a white rounded tile, as one small SVG address. */
+function brandFavicon(symbol) {
+  if (!symbol) return null;
+  const SIZE = 64;
+  const room = 46;
+  const k = Math.min(room / symbol.width, room / symbol.height);
+  const w = symbol.width * k;
+  const h = symbol.height * k;
+  const x = ((SIZE - w) / 2).toFixed(2);
+  const y = ((SIZE - h) / 2).toFixed(2);
+  const inner = symbol.svg
+    ? `<g transform="translate(${x} ${y}) scale(${k.toFixed(4)})">${symbol.svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/\n/g, '')}</g>`
+    : `<image href="${symbol.src}" x="${x}" y="${y}" width="${w.toFixed(2)}" height="${h.toFixed(2)}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}"><rect width="${SIZE}" height="${SIZE}" rx="15" fill="#fff"/>${inner}</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+function brandData() {
+  const logo = brandArt('logo');
+  const symbol = brandArt('symbol');
+  const plain = (art) => (art ? { src: art.src, width: art.width, height: art.height } : null);
+  return { logo: plain(logo), symbol: plain(symbol), favicon: brandFavicon(symbol) };
+}
 const bi = (ar, en) => ({ ar: clean(ar), en: clean(en) });
 const zip = (ars, ens, what) => {
   if ((ars || []).length !== (ens || []).length) errors.push(`${what}: Arabic has ${(ars || []).length} items, English ${(ens || []).length}`);
@@ -389,6 +442,7 @@ sizes['reference.json'] = write('reference.json', { integrations, patterns, syst
 sizes['zones.json'] = write('zones.json', zonesData);
 sizes['knowledge.json'] = write('knowledge.json', knowledge);
 sizes['activities.json'] = write('activities.json', activities);
+sizes['brand.json'] = write('brand.json', brandData());
 sizes['qatar.json'] = write('qatar.json', { viewBox: [0, 0, 100, mapHeight], path: outlinePath, note: 'Outline: Natural Earth (public domain), simplified. Zone positions are approximate.' });
 
 for (const w of warn) console.warn('warning:', w);

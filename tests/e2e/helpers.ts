@@ -33,3 +33,19 @@ export function watchErrors(page: Page): string[] {
   });
   return errors;
 }
+
+/**
+ * A day counted from today, for tests that pick a date: nothing in the suite may depend on the day it runs.
+ * With `workday`, a Friday or Saturday moves on to Sunday (the working week in Qatar is Sunday to Thursday).
+ */
+export function daysAhead(days: number, options: { workday?: boolean } = {}): { date: Date; iso: string; day: number; year: number } {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + days);
+  if (options.workday) while (date.getDay() === 5 || date.getDay() === 6) date.setDate(date.getDate() + 1);
+  const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  return { date, iso, day: date.getDate(), year: date.getFullYear() };
+}
+
+/** The gap between the parts of a printed date: the app keeps dates whole with no-break spaces and joiners. */
+export const GAP = '[\\s\\u00a0\\u2060]+';

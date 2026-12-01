@@ -118,6 +118,7 @@ export const supportStrings = {
 } as const;
 
 export const aboutStrings = {
+  company: { ar: 'مناطق', en: 'Manateq' },
   title: { ar: 'عن مناطق ون', en: 'About Manateq One' },
   eyebrow: { ar: 'عن مناطق ون', en: 'About Manateq One' },
   headline: { ar: 'رفيق لرحلة واحدة.', en: 'A companion for one journey.' },

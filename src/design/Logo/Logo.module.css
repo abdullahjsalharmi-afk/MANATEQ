@@ -1,0 +1,14 @@
+/* The plate under the logo: painted only where the surface is dark or maroon (see --logo-plate in tokens.css). */
+.plate {
+  flex: none;
+  display: inline-flex;
+  background: var(--logo-plate);
+  line-height: 0;
+}
+
+/* The artwork keeps its own colours in every theme: nothing here may filter, tint or blend it. */
+.art {
+  display: block;
+  max-width: none;
+  user-select: none;
+}

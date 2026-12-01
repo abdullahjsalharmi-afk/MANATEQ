@@ -2,7 +2,8 @@ import { Bell, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useLang, useT } from '@/app/i18n';
 import { navigate } from '@/app/router';
-import { Container, IconButton, List, Screen, Section, Skeleton, toast } from '@/design/core';
+import { brand } from '@/data/brand';
+import { Container, IconButton, List, Logo, Screen, Section, Skeleton, toast } from '@/design/core';
 import { PaySheet, type SheetLine } from '@/design/forms';
 import type { Invoice } from '@/domain/types';
 import { paidStrings, paidToastText } from '@/features/payments/paidToast';
@@ -107,7 +108,17 @@ export function HomeScreen() {
   const heroInvoice = guest ? undefined : steps[0]?.invoiceId;
 
   return (
-    <Screen title={greeting} barTitle={t('home')} subtitle={company ? pick(company.name) : undefined} large bleed width="grid" actions={actions}>
+    <Screen
+      title={greeting}
+      barTitle={t('home')}
+      subtitle={company ? pick(company.name) : undefined}
+      large
+      bleed
+      width="grid"
+      actions={actions}
+      // The company's emblem heads the app's front door on phones; wide screens have it in the global bar.
+      {...(brand.symbol ? { brand: <Logo kind="symbol" height={26} /> } : {})}
+    >
       {!ready && tenant ? (
         <Container width="grid">
           <Skeleton variant="block" height={420} label={t('loading')} />

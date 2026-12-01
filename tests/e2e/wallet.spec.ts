@@ -9,7 +9,12 @@ test('pay the due invoice from payments and find its receipt in the wallet', asy
 
   // One invoice is due: open the sheet from its card and confirm.
   await expect(page.getByRole('heading', { name: 'Due', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: /^Pay Rent, Q4 2026/ }).click();
+  // The quarter and year follow the demo's clock: read them from the card instead of fixing them here.
+  const payButton = page.getByRole('button', { name: /^Pay Rent, Q[1-4] \d{4}/ });
+  const quarter = ((await payButton.getAttribute('aria-label')) ?? (await payButton.textContent()) ?? '').match(/Q[1-4] \d{4}/)?.[0] ?? '';
+  expect(quarter).toMatch(/^Q[1-4] \d{4}$/);
+  const rent = `Rent, ${quarter}`;
+  await payButton.click();
   const sheet = page.getByRole('dialog');
   await expect(sheet).toBeVisible();
   await sheet.getByRole('button', { name: /^Pay QAR 37,500/ }).click();
@@ -19,17 +24,17 @@ test('pay the due invoice from payments and find its receipt in the wallet', asy
   // The calm state replaces the total, and the payment is in the statement.
   await expect(page.getByText('Nothing due')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Due', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Rent, Q4 2026[\s\S]*BA\W*121[\s\S]*RCP\W*2026\W*0051/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: new RegExp(`${rent}[\\s\\S]*BA\\W*121[\\s\\S]*RCP\\W*\\d{4}\\W*0051`) })).toBeVisible();
 
   // The receipt is in the wallet, under receipts, and opens with its verification code.
   await page.evaluate(() => {
     window.location.hash = '#/account/wallet';
   });
   await page.getByRole('button', { name: 'Receipts' }).click();
-  const receipt = page.getByRole('link', { name: /Rent, Q4 2026[\s\S]*BA\W*121/ });
+  const receipt = page.getByRole('link', { name: new RegExp(`${rent}[\\s\\S]*BA\\W*121`) });
   await expect(receipt).toBeVisible();
   await receipt.click();
-  await expect(page.getByRole('heading', { name: /Rent, Q4 2026[\s\S]*BA\W*121/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: new RegExp(`${rent}[\\s\\S]*BA\\W*121`) })).toBeVisible();
   await expect(page.getByText(/^TSD\W*[A-Z0-9]{4}\W*[A-Z0-9]{4}$/).first()).toBeVisible();
 
   // The simulated check confirms it.

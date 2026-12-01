@@ -161,3 +161,10 @@ to one letter, so a layout that squeezes words splits them mid-word. Use these i
   `away = true` so the caller can tell the person on the screen they went to. A signature that does not finish
   its task (a payment follows) passes `then` to `SignSheet`: its confirmation says what is left instead of
   saying the document is saved.
+- The company's logo is `Logo` (`kind="full"` or `"symbol"`), never an image of your own and never redrawn: it
+  shows the artwork from the data pack as supplied, at its own proportions, with clear space around it. Its
+  colours are made for a light surface, so the plate under it is painted white on a dark or maroon surface (the
+  `--logo-plate` token) and left clear on a light one: do not filter, tint, fade or blend it, and do not set it
+  on a photograph or a render. Below about 56 px of height the wordmarks cannot be read: use the emblem there
+  (the bars, the browser icon). It does not go on the simulated documents, receipts or passes. Without the
+  artwork `Logo` draws the prototype's own `Mark`.

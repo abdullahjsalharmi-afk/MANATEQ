@@ -10,7 +10,7 @@ import { useLang, useT } from '@/app/i18n';
 import { navigate } from '@/app/router';
 import { useQuery } from '@/app/routes';
 import { catalog, knowledge } from '@/data/catalog';
-import { Button, Card, Container, Grid, Icon, List, Mark, Render, Row, Screen, Section, Sheet, Tile, toast } from '@/design/core';
+import { Button, Card, Container, Grid, Icon, List, Logo, Render, Row, Screen, Section, Sheet, Tile, toast } from '@/design/core';
 import { DemoPill } from '@/design/forms';
 import { resetDemo } from '@/state/actions';
 import { version } from '../../../package.json';
@@ -70,7 +70,7 @@ export function AboutScreen() {
     <Screen title={t('title')} nav="back" backTo="/account" bleed>
       <Tile
         tone="light"
-        lead={<Mark size={40} />}
+        lead={<Logo height={84} label={t('company')} />}
         eyebrow={t('eyebrow')}
         headline={t('headline')}
         tagline={t('tagline')}

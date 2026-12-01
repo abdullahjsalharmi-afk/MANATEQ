@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp, watchErrors } from './helpers';
+import { daysAhead, GAP, openApp, watchErrors } from './helpers';
 
 test('the tenant sends a complaint (E6) and lands on the request', async ({ page }) => {
   const errors = watchErrors(page);
@@ -125,7 +125,9 @@ test('the received screen names the request and the E1 appointment it booked (ga
   await page.getByRole('button', { name: 'متابعة' }).click();
   await page.getByRole('textbox', { name: /كيف نساعدك/ }).fill('أحتاج مساعدة في الفواتير');
   await page.getByText('أريد حجز موعد').click();
-  await page.locator('main input[type=date]').fill('2026-11-29');
+  // A working day a few days from today, whatever today is.
+  const day = daysAhead(4, { workday: true });
+  await page.locator('main input[type=date]').fill(day.iso);
   await page.getByRole('button', { name: 'متابعة' }).click();
   await page.getByRole('checkbox').check({ force: true });
   await page.getByRole('button', { name: 'أرسِل الطلب' }).click();
@@ -133,7 +135,8 @@ test('the received screen names the request and the E1 appointment it booked (ga
   // The request's noun, as in Requests, not the call to action that starts it.
   await expect(page.getByText('طلب مساعدة أو موعد', { exact: true })).toBeVisible();
   await expect(page.getByText('اطلب مساعدة أو احجز موعدًا')).toHaveCount(0);
-  await expect(page.getByText(/29[\s\u00a0\u2060]+نوفمبر[\s\u00a0\u2060]+2026،[\s\u00a0]+الساعة[\s\u00a0]+10:00/)).toBeVisible();
+  const when = new RegExp(`${day.day}${GAP}\\S+${GAP}${day.year}،[\\s\\u00a0]+الساعة[\\s\\u00a0]+10:00`);
+  await expect(page.getByText(when)).toBeVisible();
   await expect(page.getByText(/تجده في «الدعم» ضمن «مواعيدك القادمة»/)).toBeVisible();
   await page.getByRole('link', { name: 'اعرض مواعيدك' }).click();
   await expect(page).toHaveURL(/#\/account\/support$/);

@@ -3,4 +3,5 @@ export const designStrings = {
   back: { ar: 'رجوع', en: 'Back' },
   close: { ar: 'إغلاق', en: 'Close' },
   prototype: { ar: 'نسخة تجريبية', en: 'Prototype' },
+  company: { ar: 'مناطق', en: 'Manateq' },
 } as const;

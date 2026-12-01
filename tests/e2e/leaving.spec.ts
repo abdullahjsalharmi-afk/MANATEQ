@@ -28,9 +28,9 @@ const go = (page: Page, route: string) => page.evaluate((hash) => void (window.l
 /** Invoice inv51 is paid, with one receipt and one note, and nothing else was paid with it. */
 async function expectRentPaidOnce(page: Page): Promise<void> {
   const world = await saved(page);
-  const invoice = world.invoices.find((candidate) => candidate.ref === 'INV-2026-0051');
+  const invoice = world.invoices.find((candidate) => candidate.id === 'inv51');
   expect(invoice?.status).toBe('paid');
-  expect(world.docs.filter((doc) => doc.ref === 'RCP-2026-0051')).toHaveLength(1);
+  expect(world.docs.filter((doc) => /^RCP-\d{4}-0051$/.test(doc.ref))).toHaveLength(1);
   expect(world.notifications.filter((note) => note.id === `pay-${invoice?.receiptDocId}`)).toHaveLength(1);
 }
 

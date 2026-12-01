@@ -11,7 +11,7 @@ import { lazy, Suspense, useState } from 'react';
 import { useLang, useT } from '@/app/i18n';
 import { navigate } from '@/app/router';
 import { useQuery } from '@/app/routes';
-import { Button, Chip, ChipRow, Container, Grid, List, Mark, Render, Row, Screen, Section, Segmented, Tile, toast } from '@/design/core';
+import { Button, Chip, ChipRow, Container, Grid, List, Logo, Render, Row, Screen, Section, Segmented, Tile, toast } from '@/design/core';
 import { Stepper } from '@/design/forms';
 import { setLang, setTheme } from '@/state/actions';
 import { useApp } from '@/state/store';
@@ -166,7 +166,7 @@ function WelcomePattern() {
         fill
         lead={
           <>
-            <Mark size={40} />
+            <Logo height={72} />
             <span className="type-heading">{t('appName')}</span>
           </>
         }

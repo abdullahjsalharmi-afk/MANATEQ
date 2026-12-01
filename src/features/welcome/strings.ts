@@ -1,6 +1,7 @@
 /** The words of the welcome screen and the demo sign-in sheet. */
 export const strings = {
   appName: { ar: 'مناطق ون', en: 'Manateq One' },
+  company: { ar: 'مناطق', en: 'Manateq' },
   line: { ar: 'خمسون خدمة. رحلة واحدة.', en: 'Fifty services. One journey.' },
   tagline: { ar: 'خطوتك التالية واضحة دائمًا.', en: 'Your next step, always clear.' },
   language: { ar: 'اللغة', en: 'Language' },

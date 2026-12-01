@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp, watchErrors } from './helpers';
+import { daysAhead, GAP, openApp, watchErrors } from './helpers';
 
 /** Console noise that is not an error of the app: a view transition cut short by the next navigation. */
 const real = (errors: string[]) => errors.filter((error) => !error.includes('Transition was skipped'));
@@ -148,13 +148,15 @@ test('a pass that starts on a later day says so on its confirmation (gate n=16)'
   await page.getByLabel(/QID/).fill('28763412345');
   await main.getByRole('button', { name: 'Other dates' }).click();
   const dates = main.locator('input[type=date]');
-  await dates.nth(0).fill('2026-12-01');
-  await dates.nth(1).fill('2026-12-10');
+  // A few days from today, whatever today is.
+  const from = daysAhead(6);
+  await dates.nth(0).fill(from.iso);
+  await dates.nth(1).fill(daysAhead(15).iso);
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Issue the pass' }).click();
   const card = main.locator('article[data-status]');
   await expect(card).toHaveAttribute('data-status', 'upcoming');
   await expect(card.getByText('Upcoming', { exact: true })).toBeVisible();
   await expect(card.getByText('Active', { exact: true })).toHaveCount(0);
-  await expect(main.getByText('It starts on 1 Dec 2026. Show the code at the gate from that day.')).toBeVisible();
+  await expect(main.getByText(new RegExp(`^It starts on ${from.day}${GAP}[A-Z][a-z]+${GAP}${from.year}\\. Show the code at the gate from that day\\.$`))).toBeVisible();
 });

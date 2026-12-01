@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp, watchErrors } from './helpers';
+import { GAP, openApp, watchErrors } from './helpers';
 
 test('the investor accepts, signs and pays the renewal, and the request moves on', async ({ page }) => {
   const errors = watchErrors(page);
@@ -17,7 +17,10 @@ test('the investor accepts, signs and pays the renewal, and the request moves on
   await expect(sheet.getByText('Step 1 of 3')).toBeVisible();
   // What is agreed (n=10): the new end date and term, the rate and yearly rent, and no incentive that does not exist.
   await expect(sheet.getByText('Renewed lease ends on')).toBeVisible();
-  await expect(sheet.getByText('5 Mar 2028')).toBeVisible();
+  // The date follows the demo's clock: a whole date, in a later year, whatever today is.
+  const ends = sheet.getByText(new RegExp(`\\b\\d{1,2}${GAP}[A-Z][a-z]{2,}${GAP}\\d{4}\\b`)).first();
+  await expect(ends).toBeVisible();
+  expect(Number(((await ends.textContent()) ?? '').match(/\d{4}/)?.[0])).toBeGreaterThan(new Date().getFullYear());
   await expect(sheet.getByText('Renewal term')).toBeVisible();
   await expect(sheet.getByText(/per m² a year/)).toBeVisible();
   await expect(sheet.getByText('Yearly rent')).toBeVisible();

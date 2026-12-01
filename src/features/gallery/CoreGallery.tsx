@@ -8,30 +8,7 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLang, useT } from '@/app/i18n';
 import { useQuery } from '@/app/routes';
 import { getSolution, getZone } from '@/data/catalog';
-import {
-  Button,
-  Card,
-  Chip,
-  ChipRow,
-  Container,
-  Footer,
-  GlobalNav,
-  Grid,
-  Icon,
-  IconButton,
-  List,
-  Mark,
-  Pill,
-  Render,
-  Row,
-  Section,
-  Segmented,
-  Sheet,
-  TabBar,
-  Tile,
-  toast,
-  type TabItem,
-} from '@/design/core';
+import { Button, Card, Chip, ChipRow, Container, Footer, GlobalNav, Grid, Icon, IconButton, List, Logo, Mark, Pill, Render, Row, Section, Segmented, Sheet, TabBar, Tile, toast, type TabItem } from '@/design/core';
 import { ActionBar, ScreenBar } from '@/design/Screen/Screen';
 
 const strings = {
@@ -183,6 +160,12 @@ const strings = {
   // mark
   markHead: { ar: 'العلامة', en: 'The mark' },
   markHint: { ar: 'أربع قطع، إحداها لك. بلون واحد يأخذ لون النص حيثما وقف.', en: 'Four plots, one of them yours. One colour: it takes the text colour of wherever it stands.' },
+  logoHead: { ar: 'شعار مناطق', en: 'Manateq’s logo' },
+  logoHint: {
+    ar: 'يُعرض كما هو، بألوانه، على سطح فاتح. على سطح داكن أو عنّابي يقف على لوحة بيضاء. الرمز وحده للمواضع الصغيرة.',
+    en: 'Shown as it is, in its own colours, on a light surface. On a dark or maroon surface it stands on a white plate. The emblem alone is for small places.',
+  },
+  logoName: { ar: 'مناطق', en: 'Manateq' },
   appName: { ar: 'مناطق ون', en: 'Manateq One' },
 
   // shell
@@ -707,6 +690,25 @@ export function CoreGallery() {
               <Row title={t('amount')} trailing={t('amountValue')} />
             </List>
           </Sheet>
+        </Section>
+
+        <Section title={t('logoHead')} hint={t('logoHint')}>
+          <Card>
+            <div style={{ ...cluster, gap: 'var(--s-6)' }}>
+              <Logo height={96} label={t('logoName')} />
+              <Logo height={64} />
+              <Logo kind="symbol" height={40} />
+              <Logo kind="symbol" height={26} />
+              <span data-tone="dark" style={{ ...cluster, gap: 'var(--s-4)', padding: 'var(--s-4)', borderRadius: 'var(--r-tile)', background: 'var(--black)' }}>
+                <Logo height={64} />
+                <Logo kind="symbol" height={18} />
+              </span>
+              <span data-tone="brand" style={{ ...cluster, gap: 'var(--s-4)', padding: 'var(--s-4)', borderRadius: 'var(--r-tile)', background: 'var(--brand)' }}>
+                <Logo height={64} />
+                <Logo kind="symbol" height={26} />
+              </span>
+            </div>
+          </Card>
         </Section>
 
         <Section title={t('markHead')} hint={t('markHint')}>

@@ -27,6 +27,7 @@
   --tile-3: #1e1a1b;
   --black: #1c1819; /* the global bar */
   --brand: #862633; /* the maroon tile: one hero moment */
+  --logo-plate: transparent; /* under the company logo: nothing on a light surface, a light plate on a dark or maroon one */
 
   /* ink */
   --ink: #231f20;
@@ -162,6 +163,7 @@
 :root[data-theme='dark'],
 [data-tone='dark'] {
   color-scheme: dark;
+  --logo-plate: #ffffff;
   --surface: #231f20;
   --surface-2: #2a2526;
   --sunken: #332d2e;
@@ -212,6 +214,7 @@
    Use it for one hero moment; do not place status pills or rings on it. */
 [data-tone='brand'] {
   color-scheme: dark;
+  --logo-plate: #ffffff;
   --bg: #862633;
   --surface: rgba(255, 255, 255, 0.1);
   --surface-2: rgba(255, 255, 255, 0.14);

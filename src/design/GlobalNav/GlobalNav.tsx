@@ -3,7 +3,7 @@ import { useT } from '@/app/i18n';
 import { Link } from '@/app/router';
 import { cx } from '../cx';
 import { Icon } from '../Icon/Icon';
-import { Mark } from '../Mark/Mark';
+import { Logo } from '../Logo/Logo';
 import { designStrings } from '../strings';
 import type { TabItem } from '../TabBar/TabBar';
 import styles from './GlobalNav.module.css';
@@ -51,7 +51,7 @@ export function GlobalNav({ label, items, activeKey, brand, homeTo = '/', search
             </button>
           )}
           <Link to={homeTo} tab className={styles.brand}>
-            <Mark size={16} />
+            <Logo kind="symbol" height={18} />
             <span className={styles.brandName}>{brand}</span>
           </Link>
           <span className={styles.proto}>{d('prototype')}</span>

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useLang, useT } from '@/app/i18n';
 import { navigate } from '@/app/router';
 import { useQuery } from '@/app/routes';
-import { Button, Mark, Render, Screen, Segmented, Tile } from '@/design/core';
+import { Button, Logo, Render, Screen, Segmented, Tile } from '@/design/core';
 import { enterAs, setLang } from '@/state/actions';
 import { useApp } from '@/state/store';
 import { nextTarget } from './next';
@@ -44,7 +44,7 @@ export function WelcomeScreen() {
           className={styles.tile}
           lead={
             <>
-              <Mark size={48} />
+              <Logo height={84} label={t('company')} />
               <span className={styles.name}>{t('appName')}</span>
             </>
           }

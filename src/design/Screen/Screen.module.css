@@ -94,6 +94,14 @@
   gap: var(--s-1);
 }
 
+/* The company's emblem, where the bar is the only place for it (phones). */
+.barBrand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: var(--s-1);
+}
+
 .barEnd {
   flex: none;
   display: flex;
@@ -184,7 +192,8 @@
     backdrop-filter: none;
   }
 
-  :global(html[data-chrome='tabs']) .bar:not(.barInline) .proto {
+  :global(html[data-chrome='tabs']) .bar:not(.barInline) .proto,
+  :global(html[data-chrome='tabs']) .bar:not(.barInline) .barBrand {
     display: none;
   }
 }

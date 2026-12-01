@@ -22,6 +22,7 @@ export { Footer, type FooterProps, type FooterColumn } from './Footer/Footer';
 export { Sheet, type SheetProps } from './Sheet/Sheet';
 export { ToastHost, toast, dismissToast, type ToastOptions } from './Toast/Toast';
 export { Mark, type MarkProps } from './Mark/Mark';
+export { Logo, type LogoProps } from './Logo/Logo';
 export { Render, type RenderProps } from './Render/Render';
 export { RENDERS, RENDER_NAMES, type RenderName, type RenderAsset } from './Render/renders';
 export * from './forms';

@@ -259,6 +259,10 @@ console.log('art cover, renders');
 // ---------------------------------------------------------------------------------------------------------
 // The book: one landscape page per chapter, in the app's own language (tokens copied from src/design/tokens.css).
 const fontDir = path.relative(OUT, path.join(ROOT, 'src', 'assets', 'fonts')).split(path.sep).join('/');
+// The company's logo heads the cover when the data pack carries it: as supplied, on a white plate (the cover is maroon).
+const brandFile = path.join(DATA, 'brand.json');
+const companyLogo = fs.existsSync(brandFile) ? readData('brand.json').logo : null;
+const logoPlate = companyLogo ? `<p class="logo"><img src="${companyLogo.src}" alt="مناطق"></p>\n    ` : '';
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const chapter = (def, n) => `
@@ -302,6 +306,8 @@ figure.phone img { display: block; width: 300px; max-height: 872px; object-fit: 
 figure.wide { border-radius: 14px; }
 figure.wide img { display: block; width: 1000px; max-height: 760px; object-fit: cover; object-position: top; }
 .cover { width: 1600px; height: 1000px; margin: 0 auto; background: var(--brand) url('shots/art-cover.jpg') center / 100% 100% no-repeat; color: #fff; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 80px 96px; break-after: page; overflow: hidden; }
+.cover .logo { display: inline-flex; padding: 16px; border-radius: 18px; background: #fff; margin-block-end: 28px; }
+.cover .logo img { display: block; height: 112px; }
 .cover .eyebrow { color: var(--gold-on-dark); font-size: 16px; }
 .cover h1 { font-size: 84px; font-weight: 700; line-height: 1.2; margin-block: 12px 20px; }
 .cover p.lead { color: rgba(255,255,255,.88); font-size: 26px; }
@@ -333,7 +339,7 @@ figure.wide img { display: block; width: 1000px; max-height: 760px; object-fit: 
 <body>
 <section class="cover">
   <div>
-    <p class="eyebrow">كتاب التصميم</p>
+    ${logoPlate}<p class="eyebrow">كتاب التصميم</p>
     <h1>مناطق ون</h1>
     <p class="lead">خمسون خدمة. رحلة واحدة.</p>
     <p class="fine">لقطات حقيقية من النموذج التجريبي. لغة التصميم لغة Apple، والألوان ألوان «مناطق»، والصور مجسّمات مبانٍ. نسخة تجريبية للعرض والمراجعة، وليست خدمة رسمية.</p>

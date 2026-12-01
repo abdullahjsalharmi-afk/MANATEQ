@@ -31,11 +31,11 @@ test('tenant Home: next step, the others, the journey and paying what is due', a
   const pay = page.getByRole('dialog', { name: 'Pay the invoice' });
   await pay.getByRole('button', { name: /^Pay QAR/ }).click();
   const done = page.getByRole('dialog');
-  await expect(done.getByText('RCP-2026-0051')).toBeVisible();
+  await expect(done.getByText(/RCP\W*\d{4}\W*0051/)).toBeVisible();
   await done.getByRole('button', { name: 'Done' }).click();
   await expect(done).toBeHidden();
   // One wording for every payment (n=11): the receipt by its reference, the place by its screen's title.
-  await expect(page.getByText(/^Paid\. Receipt\W*RCP\W+2026\W+0051\W* is in Documents and passes\.$/)).toBeVisible();
+  await expect(page.getByText(/^Paid\. Receipt\W*RCP\W+\d{4}\W+0051\W* is in Documents and passes\.$/)).toBeVisible();
   await expect(main.getByRole('heading', { name: 'Payments due' })).toBeHidden();
 
   expect(errors).toEqual([]);
