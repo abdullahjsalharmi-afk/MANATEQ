@@ -69,6 +69,28 @@ test.describe('with the company’s artwork in the data pack', () => {
     expect(errors).toEqual([]);
   });
 
+  for (const lang of ['ar', 'en'] as const) {
+    test(`on the narrowest phone the emblem gives way to the page name once it joins the bar (${lang})`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      const errors = watchErrors(page);
+      await openApp(page, { route: '/', lang, text: 3 });
+      const emblem = page.locator('header [data-logo="symbol"] img');
+      const name = page.locator('header').getByText(lang === 'ar' ? 'الرئيسية' : 'Home', { exact: true });
+      await expect(emblem).toBeVisible();
+      // Scroll until the large greeting has left and the bar carries the page name.
+      await page.mouse.wheel(0, 600);
+      await expect(name).toHaveCSS('opacity', '1');
+      await expect(emblem).toBeHidden();
+      // The name is whole: nothing of it is cut off.
+      expect(await name.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+      // Back at the top the emblem returns.
+      await page.mouse.wheel(0, -2000);
+      await expect(emblem).toBeVisible();
+      expect(await sideways(page)).toBeLessThanOrEqual(1);
+      expect(errors).toEqual([]);
+    });
+  }
+
   test('About shows the whole logo: free on its light tile, on a white plate in the dark', async ({ page }) => {
     const errors = watchErrors(page);
     await openApp(page, { route: '/account/about', lang: 'en' });

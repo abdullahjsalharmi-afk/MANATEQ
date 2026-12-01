@@ -227,7 +227,7 @@ export function ScreenBar({ title, showTitle = true, nav = 'none', navLabel, onN
     <header ref={ref} className={cx(styles.bar, 'mq-frost', line && !header && styles.barLine, !line && styles.barBare, inline && styles.barInline)}>
       <div className={cx(styles.column, WIDTH[width], styles.barInner)}>
         <div className={styles.barStart}>
-          {brand ? <span className={styles.barBrand}>{brand}</span> : null}
+          {brand ? <span className={cx(styles.barBrand, showTitle && styles.barBrandAway)}>{brand}</span> : null}
           {nav === 'back' ? <IconButton icon={ChevronLeft} flip label={navLabel ?? t('back')} onClick={onNav} /> : null}
           {nav === 'close' ? <IconButton icon={X} variant="soft" size="sm" label={navLabel ?? t('close')} onClick={onNav} /> : null}
           <div className={cx(styles.barTitle, showTitle && styles.barTitleOn)} aria-hidden="true">

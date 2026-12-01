@@ -102,6 +102,12 @@
   margin-inline-end: var(--s-1);
 }
 
+/* Once the page name joins the bar on scroll, the emblem gives it the room: on the narrowest phones the two do
+   not fit side by side with the capsule and the actions, and a page name is never cut for an emblem. */
+.barBrandAway {
+  display: none;
+}
+
 .barEnd {
   flex: none;
   display: flex;
